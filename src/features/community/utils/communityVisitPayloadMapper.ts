@@ -70,11 +70,8 @@ export function mapCommunityVisitToPayload(
     supervisorId: requiredText(visit.supervisorId, "Supervisor ID"),
     communityName: requiredText(visit.communityName, "Community name"),
     address: requiredText(visit.address, "Community address"),
-    // No mapping from download CategoryNo or MemCategory is assumed.
-    communityCategory: requiredText(
-      visit.communityCategory,
-      "Community category",
-    ),
+    // The category field is hidden; explicitly send JSON null, even for old drafts.
+    communityCategory: null,
     noOfPresent: countToString(visit.noOfPresent, "Number present"),
     noOfFemales: countToString(visit.noOfFemales, "Number of females"),
     noOfMales: countToString(visit.noOfMales, "Number of males"),

@@ -39,8 +39,10 @@ export class CommunityPostError extends Error {
 function validatePostFields(
   body: Record<string, unknown>,
   requiredFields: string[],
+  nullableFields: readonly string[] = [],
 ): void {
   for (const [field, value] of Object.entries(body)) {
+    if (value === null && nullableFields.includes(field)) continue;
     if (typeof value !== "string") {
       throw new CommunityPostError(
         `${field} must be a string.`,
@@ -135,9 +137,8 @@ export class CommunityApiServiceImpl implements CommunityApiService {
       "supervisorId",
       "communityName",
       "address",
-      "communityCategory",
       "userId",
-    ]);
+    ], ["communityCategory"]);
     for (const count of [
       body.noOfPresent,
       body.noOfFemales,

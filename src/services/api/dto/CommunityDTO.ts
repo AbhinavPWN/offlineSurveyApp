@@ -8,13 +8,18 @@ export type CommunityCategoryNo =
   | "7"
   | "8"
   | "9"
-  | "10";
+  | "10"
+  | "11" | "12" | "13" | "14" | "15" | "16" | "17" | "18"
+  | "19" | "20" | "21" | "22" | "23" | "24" | "25" | "26"
+  | "27" | "28" | "29" | "30" | "31" | "32";
 
 export type CommunityMemberCategory =
   | "1" // Reproductive Women
   | "2" // Pregnant Women
   | "3" // Adolescent Girls
-  | "4"; // Adolescent Boys
+  | "4" // Adolescent Boys
+  | "5" // Men & Women (30+)
+  | "6"; // Caregiver/mother(under 5)
 
 export type YesNo = "Y" | "N";
 
@@ -73,7 +78,7 @@ export interface CommunityVisitEntryPayload {
 
   communityName: string;
   address: string;
-  communityCategory: string;
+  communityCategory: string | null;
 
   noOfPresent: string;
   noOfFemales: string;

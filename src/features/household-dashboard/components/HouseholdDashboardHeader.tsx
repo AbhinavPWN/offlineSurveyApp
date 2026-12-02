@@ -27,12 +27,13 @@ export const HouseholdDashboardHeader = React.memo(
     const expired = authState === "SESSION_EXPIRED";
     return (
       <View className="bg-white px-4 py-2">
-        <View className="flex-row items-center justify-between gap-2">
+        <View className="flex-row flex-wrap items-center justify-between gap-2">
           <Text
             className={`text-xs font-semibold ${!isOnline ? "text-gray-600" : expired ? "text-amber-700" : "text-green-700"}`}
           >
             {!isOnline ? "Offline" : expired ? "Sign in required" : "Online"}
           </Text>
+          <SupportLogButton />
           {showSync && (
             <Pressable
               accessibilityRole="button"
@@ -71,7 +72,6 @@ export const HouseholdDashboardHeader = React.memo(
               <Text className="mb-4 text-lg font-bold">
                 Account and support
               </Text>
-              <SupportLogButton textClassName="text-center text-white font-semibold" />
               <Pressable
                 accessibilityRole="button"
                 onPress={() => {

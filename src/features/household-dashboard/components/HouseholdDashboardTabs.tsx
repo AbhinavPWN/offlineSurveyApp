@@ -32,7 +32,7 @@ const tabs: TabDefinition[] = [
     label: "Community",
     icon: "people-outline",
   },
-  { key: "SURVEY", label: "Survey", icon: "clipboard-outline" },
+  { key: "SURVEY", label: "HH Visit", icon: "clipboard-outline" },
 ];
 
 export const HouseholdDashboardTabs = React.memo(

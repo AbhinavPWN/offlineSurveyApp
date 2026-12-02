@@ -139,9 +139,23 @@ export class HouseholdApiServiceImpl implements HouseholdApiService {
 
     const response = await this.client.get<unknown>("/GetHHVisitDataList", {
       params: { HH_date: String(day), CHW_Id: username },
+      timeout: 180000,
     });
-    const data = parseHouseholdVisitListResponse(response.data);
-    return data.properties.map(mapListingDtoToHousehold);
+    try {
+      const data = parseHouseholdVisitListResponse(response.data);
+      return data.properties.map(mapListingDtoToHousehold);
+    } catch (error) {
+      await AppLogger.log("ERROR", "HH_VISIT_LIST_INVALID_RESPONSE", {
+        day,
+        chwUsername: username,
+        responseCode: (response.data as any)?.response_code,
+        rowCount: Array.isArray((response.data as any)?.properties)
+          ? (response.data as any).properties.length
+          : null,
+        message: error instanceof Error ? error.message : "Invalid response",
+      });
+      throw error;
+    }
   }
 
   // -----------------------------
