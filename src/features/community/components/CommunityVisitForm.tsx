@@ -148,9 +148,8 @@ export function CommunityVisitForm({
     initialValues?.communityName ?? "",
   );
   const [address, setAddress] = React.useState(initialValues?.address ?? "");
-  const [communityCategory, setCommunityCategory] = React.useState(
-    initialValues?.communityCategory ?? "",
-  );
+  // Preserve existing drafts while this field is hidden from data entry.
+  const communityCategory = initialValues?.communityCategory ?? "";
   const [pwdText, setPwdText] = React.useState(
     initialValues ? String(initialValues.noOfPwd) : "",
   );
@@ -473,14 +472,7 @@ export function CommunityVisitForm({
                     }}
                     onContentSizeChange={revealFocusedField}
                   />
-                  <Field
-                    {...focusProps("category")}
-                    label="Community category / सामुदायिक श्रेणी"
-                    value={communityCategory}
-                    onChangeText={setCommunityCategory}
-                    editable={!busy}
-                    placeholder="Community category"
-                  />
+
                 </View>
                 <View className="mb-4 rounded-2xl border border-gray-200 bg-white p-4">
                   <Text className="text-lg font-semibold text-gray-900">

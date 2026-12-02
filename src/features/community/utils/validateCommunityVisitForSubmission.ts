@@ -22,7 +22,7 @@ const validCount = (value: number): boolean =>
 
 export function validateCommunityVisitForSubmission(
   { visit, attendees }: CommunityVisitWithAttendees,
-  confirmedCommunityCategories: readonly string[] | null,
+  _confirmedCommunityCategories: readonly string[] | null,
 ): CommunityVisitSubmissionValidation {
   const issues: CommunityVisitSubmissionIssue[] = [];
   const add = (field: string, message: string, attendeeLocalId?: string) => {
@@ -68,17 +68,7 @@ export function validateCommunityVisitForSubmission(
   ) {
     add("visitDateBs", "Enter a valid BS visit date with a matching AD date.");
   }
-  if (!hasText(visit.communityCategory)) {
-    add("communityCategory", "Enter the Community category.");
-  } else if (
-    confirmedCommunityCategories !== null &&
-    !confirmedCommunityCategories.includes(visit.communityCategory)
-  ) {
-    add(
-      "communityCategory",
-      "Select a valid Community category from the confirmed choices.",
-    );
-  }
+  // The hidden category is sent as null by the payload mapper, including old drafts.
 
   const topics = {
     sessionTopicNut: visit.sessionTopicNut,

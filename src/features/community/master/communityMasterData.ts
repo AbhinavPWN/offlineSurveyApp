@@ -12,18 +12,14 @@ type CommunityDropdownOption<T extends string> = Omit<
 };
 
 export const communityCategoryNoOptions: CommunityDropdownOption<CommunityCategoryNo>[] =
-  [
-    { labelEn: "1", labelNp: "१", value: "1" },
-    { labelEn: "2", labelNp: "२", value: "2" },
-    { labelEn: "3", labelNp: "३", value: "3" },
-    { labelEn: "4", labelNp: "४", value: "4" },
-    { labelEn: "5", labelNp: "५", value: "5" },
-    { labelEn: "6", labelNp: "६", value: "6" },
-    { labelEn: "7", labelNp: "७", value: "7" },
-    { labelEn: "8", labelNp: "८", value: "8" },
-    { labelEn: "9", labelNp: "९", value: "9" },
-    { labelEn: "10", labelNp: "१०", value: "10" },
-  ];
+  Array.from({ length: 32 }, (_, index) => {
+    const value = String(index + 1) as CommunityCategoryNo;
+    return {
+      labelEn: value,
+      labelNp: value.replace(/\d/g, (digit) => String.fromCharCode(0x0966 + Number(digit))),
+      value,
+    };
+  });
 
 export const communityMemberCategoryOptions: CommunityDropdownOption<CommunityMemberCategory>[] =
   [
@@ -46,5 +42,15 @@ export const communityMemberCategoryOptions: CommunityDropdownOption<CommunityMe
       labelEn: "Adolescent Boys",
       labelNp: "किशोर",
       value: "4",
+    },
+    {
+      labelEn: "Men & Women (30+)",
+      labelNp: "३० वर्ष वा माथिका पुरुष तथा महिला",
+      value: "5",
+    },
+    {
+      labelEn: "Caregiver/mother(under 5)",
+      labelNp: "५ वर्षमुनिका बालबालिकाका हेरचाहकर्ता/आमा",
+      value: "6",
     },
   ];

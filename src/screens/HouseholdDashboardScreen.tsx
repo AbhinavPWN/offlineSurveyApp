@@ -776,18 +776,16 @@ export const HouseholdDashboardScreen: React.FC<Props> = ({
   // -----------------------------
   return (
     <View className="flex-1 bg-gray-50">
-      {!isKeyboardVisible && (
-        <HouseholdDashboardHeader
-          isOnline={isOnline}
-          syncing={activeTab === "SURVEY" ? surveySyncing : syncing}
-          syncLabel={activeTab === "SURVEY" ? (surveyProgress || `Sync surveys · ${pendingSurveyCount}`) : "Sync households"}
-          showSync={activeTab !== "COMMUNITY"}
-          authState={onlineSessionValid ? state : "SESSION_EXPIRED"}
-          onLogout={handleLogout}
-          onSync={activeTab === "SURVEY" ? handleSurveySync : handleManualSync}
-          onLogin={() => router.replace("/login")}
-        />
-      )}
+      <HouseholdDashboardHeader
+        isOnline={isOnline}
+        syncing={activeTab === "SURVEY" ? surveySyncing : syncing}
+        syncLabel={activeTab === "SURVEY" ? (surveyProgress || `Sync surveys · ${pendingSurveyCount}`) : "Sync households"}
+        showSync={activeTab !== "COMMUNITY"}
+        authState={onlineSessionValid ? state : "SESSION_EXPIRED"}
+        onLogout={handleLogout}
+        onSync={activeTab === "SURVEY" ? handleSurveySync : handleManualSync}
+        onLogin={() => router.replace("/login")}
+      />
 
       {/* SUMMARY */}
       {/* DOWNLOADED HOUSEHOLD SYNC SUMMARY */}

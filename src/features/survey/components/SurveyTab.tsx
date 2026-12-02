@@ -8,6 +8,7 @@ import { useOnlineSession } from "@/src/auth/context/useOnlineSession";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Keyboard,
   Modal,
   Alert,
   FlatList,
@@ -115,6 +116,8 @@ export function SurveyTab({
   async function load() {
     if (!day || loading) return;
     if (isOnline && !requireLogin()) return;
+    Keyboard.dismiss();
+    setShowPending(false);
     const ticket = ++request.current;
     setLoading(true);
     setError("");
@@ -237,7 +240,7 @@ export function SurveyTab({
   );
   return (
     <View className="flex-1 px-4 pt-4">
-      <Text className="text-xl font-bold text-gray-900">Household surveys</Text>
+      <Text className="text-xl font-bold text-gray-900">HH Visit</Text>
       {!valid && (
         <Pressable
           onPress={requireLogin}
