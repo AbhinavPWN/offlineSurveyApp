@@ -44,7 +44,7 @@ export default function SurveyFinishModal({
           <View className="flex-row items-start justify-between">
             <View className="flex-1 pr-3">
               <Text className="text-2xl font-bold text-gray-900">
-                Complete Survey?
+                Complete HH Visit?
               </Text>
 
               <Text className="mt-1 text-sm text-gray-500">
@@ -76,7 +76,7 @@ export default function SurveyFinishModal({
             {/* Category */}
             {/* <View className="mt-4 rounded-2xl bg-gray-50 p-4">
               <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                Survey Category
+                HH Visit Category
               </Text>
 
               <Text className="mt-2 text-base font-semibold text-gray-900">
@@ -87,7 +87,7 @@ export default function SurveyFinishModal({
             {/* Sections */}
             <View className="mt-4 rounded-2xl bg-gray-50 p-4">
               <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                Included Survey Sections
+                Included HH Visit Sections
               </Text>
 
               <View className="mt-3 flex-row flex-wrap">
@@ -106,7 +106,7 @@ export default function SurveyFinishModal({
                 </Text>
 
                 <Text className="mt-1 text-sm text-yellow-700">
-                  You may finish now and edit this survey later.
+                  You may finish now and edit this HH Visit later.
                 </Text>
               </View>
             )}
@@ -118,7 +118,7 @@ export default function SurveyFinishModal({
               </Text>
 
               <Text className="mt-1 text-sm text-green-700">
-                You can return and edit this survey later.
+                You can return and edit this HH Visit later.
               </Text>
             </View>
           </ScrollView>
@@ -139,7 +139,7 @@ export default function SurveyFinishModal({
               className="ml-2 flex-1 rounded-2xl bg-green-600 py-4"
             >
               <Text className="text-center font-semibold text-white">
-                Finish Survey
+                Finish HH Visit
               </Text>
             </Pressable>
           </View>

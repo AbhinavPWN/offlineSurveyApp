@@ -12,7 +12,7 @@ function getSyncStepLabel(step: string) {
     case "MEMBER":
       return "Members";
     case "SURVEY":
-      return "Surveys";
+      return "HH Visits";
     default:
       return step;
   }

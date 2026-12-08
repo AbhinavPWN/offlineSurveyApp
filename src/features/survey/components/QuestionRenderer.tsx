@@ -48,13 +48,8 @@ export type QuestionConfig = {
   groupTitleNp?: string;
   compactChoices?: boolean;
 
-  // Single visibility condition
   visibleIf?: VisibleIf;
-
-  // Show when at least one condition matches
   visibleIfAny?: VisibleIf[];
-
-  // Show only when every condition matches
   visibleIfAll?: VisibleIf[];
 
   keyboardType?: "default" | "numeric" | "number-pad";
@@ -86,6 +81,28 @@ function formatBSDate(value: string): string {
   return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`;
 }
 
+function parseCheckboxValue(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.filter((item): item is string => typeof item === "string");
+  }
+
+  if (typeof value === "string") {
+    try {
+      const parsed: unknown = JSON.parse(value);
+
+      if (Array.isArray(parsed)) {
+        return parsed.filter(
+          (item): item is string => typeof item === "string",
+        );
+      }
+    } catch {
+      return [];
+    }
+  }
+
+  return [];
+}
+
 // ---------- COMPONENT ----------
 
 const QuestionRendererComponent = ({
@@ -97,15 +114,27 @@ const QuestionRendererComponent = ({
   savingStatus,
 }: Props) => {
   // ---------- VISIBILITY ----------
+
   const visible = useMemo(() => {
-    return isQuestionVisible(question, answers);
+    const baseVisible = isQuestionVisible(question, answers);
+
+    // Extra UI protection for Adult Health Q2.
+    if (question.key === "adultMfQ2") {
+      const selected = parseCheckboxValue(answers.adultMfQ1);
+
+      return baseVisible && selected.length > 0 && !selected.includes("N");
+    }
+
+    return baseVisible;
   }, [question, answers]);
+
+  // ---------- CHANGE HANDLER ----------
 
   const handleChange = useCallback(
     (newValue: string | string[] | null) => {
-      let finalValue = newValue;
+      let finalValue: string | string[] | null = newValue;
 
-      // Apply BS date formatting
+      // Apply BS date formatting.
       if (
         question.type === "text" &&
         question.inputFormat === "bs-date" &&
@@ -116,6 +145,67 @@ const QuestionRendererComponent = ({
           : formatBSDate(newValue);
       }
 
+      // Adult Health Q1: None must be exclusive.
+      if (question.key === "adultMfQ1") {
+        const previous = parseCheckboxValue(value);
+        const requested = parseCheckboxValue(newValue);
+
+        const noneWasSelected = previous.includes("N");
+        const noneIsSelected = requested.includes("N");
+
+        let nextSelections = requested;
+
+        // User just selected None.
+        // Clear all other selected health conditions.
+        if (noneIsSelected && !noneWasSelected) {
+          nextSelections = ["N"];
+        }
+
+        // User had None selected and selected a disease.
+        // Deselect None automatically.
+        else if (noneIsSelected && requested.some((item) => item !== "N")) {
+          nextSelections = requested.filter((item) => item !== "N");
+        }
+
+        finalValue = nextSelections;
+
+        // Save the normalized Q1 selection.
+        dispatch({
+          type: "SET_ANSWER",
+          payload: {
+            questionKey: question.key,
+            answer: finalValue,
+          },
+        });
+
+        // Clear Q2 when None or no disease is selected.
+        const hasHealthCondition = nextSelections.some((item) => item !== "N");
+
+        if (!hasHealthCondition) {
+          dispatch({
+            type: "SET_ANSWER",
+            payload: {
+              questionKey: "adultMfQ2",
+              answer: null,
+            },
+          });
+        }
+
+        // Clear the Others text if Others was deselected.
+        if (!nextSelections.includes("O")) {
+          dispatch({
+            type: "SET_ANSWER",
+            payload: {
+              questionKey: "adultMfQ1Others",
+              answer: null,
+            },
+          });
+        }
+
+        return;
+      }
+
+      // Default answer handling.
       dispatch({
         type: "SET_ANSWER",
         payload: {
@@ -124,8 +214,10 @@ const QuestionRendererComponent = ({
         },
       });
     },
-    [dispatch, question],
+    [dispatch, question, value],
   );
+
+  // ---------- RETRY ----------
 
   const handleRetry = useCallback(() => {
     dispatch({
@@ -137,6 +229,8 @@ const QuestionRendererComponent = ({
     });
   }, [dispatch, question.key, value]);
 
+  // ---------- LABEL ----------
+
   const displayLabel = useMemo(() => {
     return question.labelNp
       ? `${question.label}\n(${question.labelNp})`
@@ -146,6 +240,7 @@ const QuestionRendererComponent = ({
   if (!visible) return null;
 
   // ---------- RENDER ----------
+
   let field = null;
 
   switch (question.type) {
@@ -164,6 +259,7 @@ const QuestionRendererComponent = ({
         );
         break;
       }
+
       field = (
         <TextInputField
           label={displayLabel}
@@ -210,21 +306,7 @@ const QuestionRendererComponent = ({
       break;
 
     case "checkbox": {
-      let safeValue: string[] = [];
-
-      if (Array.isArray(value)) {
-        safeValue = value;
-      } else if (typeof value === "string") {
-        try {
-          const parsed = JSON.parse(value);
-
-          if (Array.isArray(parsed)) {
-            safeValue = parsed;
-          }
-        } catch {
-          safeValue = [];
-        }
-      }
+      const safeValue = parseCheckboxValue(value);
 
       field = (
         <CheckboxGroupField
@@ -251,17 +333,20 @@ const QuestionRendererComponent = ({
           <Text className="text-base font-bold text-blue-900">
             {question.groupTitle}
           </Text>
+
           {!!question.groupTitleNp && (
             <Text className="mt-1 text-sm text-blue-900">
               {question.groupTitleNp}
             </Text>
           )}
+
           <Text className="mt-2 text-xs text-blue-800">
             Select Yes or No for each item. / प्रत्येक विकल्पका लागि छ वा छैन
             छान्नुहोस्।
           </Text>
         </View>
       )}
+
       <View className="rounded-xl border border-gray-200 bg-white p-3">
         {field}
       </View>

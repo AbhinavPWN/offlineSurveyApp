@@ -69,7 +69,9 @@ export function mapAdultMfToApi(a: Record<string, any>) {
 
   referralTypes.forEach((type, index) => {
     result[`adultMfQ5Ans${index + 1}`] = hasReferral
-      ? referralType === type ? "Y" : "N"
+      ? referralType === type
+        ? "Y"
+        : "N"
       : "";
   });
   result.adultMfQ5Ans5Others = "";

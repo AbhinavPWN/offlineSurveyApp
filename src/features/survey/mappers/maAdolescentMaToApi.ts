@@ -10,7 +10,7 @@ export function mapMaAdolescentMaToApi(a: Record<string, any>) {
   );
   if (symptoms.some((value) => value !== "Y" && value !== "N")) {
     throw new Error(
-      "Open this survey and answer Yes or No for all five Q3 symptoms before syncing.",
+      "Open this HH Visit and answer Yes or No for all five Q3 symptoms before syncing.",
     );
   }
   const hasQ3Selection = symptoms.includes("Y");
@@ -44,7 +44,7 @@ export function mapMaAdolescentMaToApi(a: Record<string, any>) {
   if (hasQ3Selection) {
     if (a.maAdolescentMaQ4 !== "Y" && a.maAdolescentMaQ4 !== "N") {
       throw new Error(
-        "Open this survey and answer the Q4 health-facility question before syncing.",
+        "Open this HH Visit and answer the Q4 health-facility question before syncing.",
       );
     }
     result.maAdolescentMaQ4 = a.maAdolescentMaQ4;

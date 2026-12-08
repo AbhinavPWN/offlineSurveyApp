@@ -359,7 +359,7 @@ export function SurveyTab({
             value={query}
             onChangeText={setQuery}
             placeholder="Search head name, household ID or address"
-            accessibilityLabel="Search survey households"
+            accessibilityLabel="Search HH Visit households"
             autoCorrect={false}
             className="mt-2 rounded-xl border border-gray-300 bg-white px-3 py-3"
           />
@@ -373,12 +373,12 @@ export function SurveyTab({
         <Text className="font-semibold text-amber-900">
           {showPending
             ? "Back to day households"
-            : `Pending sync · ${pending.length} ${pending.length === 1 ? "survey" : "surveys"} (all days)`}
+            : `Pending sync · ${pending.length} ${pending.length === 1 ? "HH Visit" : "HH Visits"} (all days)`}
         </Text>
       </Pressable>
       {statusError && (
         <Text className="mt-2 text-red-700">
-          Survey status could not be refreshed. Reopen this tab to try again.
+          HH Visit status could not be refreshed. Reopen this tab to try again.
         </Text>
       )}
       {showPending ? (
@@ -388,7 +388,7 @@ export function SurveyTab({
           contentContainerStyle={{ paddingBottom: 32 }}
           ListEmptyComponent={
             <Text className="py-5 text-center text-gray-600">
-              No completed surveys are waiting to sync.
+              No completed HH Visits are waiting to sync.
             </Text>
           }
           renderItem={({ item }) => (
@@ -459,14 +459,14 @@ export function SurveyTab({
                     <Text className="text-sm font-semibold text-amber-700">
                       {summaries[item.householdId].ready}{" "}
                       {summaries[item.householdId].ready === 1
-                        ? "survey"
-                        : "surveys"}{" "}
+                        ? "HH Visit"
+                        : "HH Visits"}{" "}
                       waiting to sync
                     </Text>
                   )}
                   {!!summaries[item.householdId].inProgress && (
                     <Text className="text-sm text-blue-700">
-                      {summaries[item.householdId].inProgress} surveys in
+                      {summaries[item.householdId].inProgress} HH Visits in
                       progress
                     </Text>
                   )}
@@ -474,8 +474,8 @@ export function SurveyTab({
                     <Text className="text-sm text-green-700">
                       {summaries[item.householdId].synced}{" "}
                       {summaries[item.householdId].synced === 1
-                        ? "survey"
-                        : "surveys"}{" "}
+                        ? "HH Visit"
+                        : "HH Visits"}{" "}
                       synced
                     </Text>
                   )}

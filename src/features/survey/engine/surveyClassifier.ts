@@ -265,9 +265,11 @@ export function determineSurveyClassification(profile: MemberSurveyProfile): {
       };
     }
 
-    // Male married adolescent
-
-    const isMaMa = male && married;
+    // Male married adolescent : Previous male married only now both married and unmarried are classified as maAdolescentMa
+    // Male adolescent: married or unmarried
+    // Both use the existing maAdolescentMa section.
+    const isMaMa =
+      male && (married || (profile.maritalStatus ?? "").toUpperCase() === "U");
 
     logs.checks.push({
       rule: "maAdolescentMa",

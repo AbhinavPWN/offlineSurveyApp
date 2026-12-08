@@ -29,7 +29,7 @@ export function useOnlineSession() {
     setValid(false);
     Alert.alert(
       "Sign in required",
-      "Your online session has expired. Saved answers remain on this phone. Sign in to load households or sync surveys.",
+      "Your online session has expired. Saved answers remain on this phone. Sign in to load households or sync HH Visits.",
       [
         { text: "Later", style: "cancel" },
         { text: "Sign in", onPress: () => router.push("/login") },

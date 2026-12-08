@@ -41,7 +41,7 @@ function getSurveyStatusUI(status?: SurveyMemberDisplayStatus) {
         label: "In Progress",
         bg: "bg-blue-100",
         text: "text-blue-700",
-        button: "Continue survey",
+        button: "Continue HH Visit",
       };
 
     case "READY_TO_SYNC":
@@ -49,7 +49,7 @@ function getSurveyStatusUI(status?: SurveyMemberDisplayStatus) {
         label: "Saved Locally",
         bg: "bg-yellow-100",
         text: "text-yellow-700",
-        button: "Review survey",
+        button: "Review HH Visit",
       };
 
     case "SYNCED":
@@ -57,7 +57,7 @@ function getSurveyStatusUI(status?: SurveyMemberDisplayStatus) {
         label: "Synced",
         bg: "bg-green-100",
         text: "text-green-700",
-        button: "Review survey",
+        button: "Review HH Visit",
       };
 
     default:
@@ -65,7 +65,7 @@ function getSurveyStatusUI(status?: SurveyMemberDisplayStatus) {
         label: "Not Started",
         bg: "bg-gray-100",
         text: "text-gray-600",
-        button: "Start survey",
+        button: "Start HH Visit",
       };
   }
 }
@@ -267,7 +267,7 @@ export default function MembersListScreen() {
         <Stack.Screen
           options={{
             title: isSurveyMode
-              ? "Select member for survey"
+              ? "Select member for HH Visit"
               : "Household Members",
           }}
         />
@@ -284,7 +284,7 @@ export default function MembersListScreen() {
         <Stack.Screen
           options={{
             title: isSurveyMode
-              ? "Select member for survey"
+              ? "Select member for HH Visit"
               : "Household Members",
           }}
         />
@@ -317,14 +317,14 @@ export default function MembersListScreen() {
       <Stack.Screen
         options={{
           title: isSurveyMode
-            ? "Select member for survey"
+            ? "Select member for HH Visit"
             : "Household Members",
         }}
       />
 
       <View className="flex-1 bg-gray-50 p-4">
         <Text className="text-xl font-bold">
-          {isSurveyMode ? "Select member for survey" : "Household Members"}
+          {isSurveyMode ? "Select member for HH Visit" : "Household Members"}
         </Text>
 
         <View className="mt-2 mb-4">
@@ -458,7 +458,7 @@ export default function MembersListScreen() {
 
                 {/* Survey status */}
                 <View className="mt-3">
-                  <Text className="text-xs text-gray-500">Survey Status</Text>
+                  <Text className="text-xs text-gray-500">HH Visit Status</Text>
 
                   <View
                     className={`self-start mt-1 rounded-full px-3 py-1 ${surveyUI.bg}`}
@@ -510,7 +510,7 @@ export default function MembersListScreen() {
                       </Pressable>
                     ) : (
                       <Pressable
-                        onPress={() => alert("Survey feature coming soon")}
+                        onPress={() => alert("HH Visit feature coming soon")}
                         className="flex-1 py-2 bg-gray-400 rounded-lg"
                       >
                         <Text className="text-white text-center text-sm">

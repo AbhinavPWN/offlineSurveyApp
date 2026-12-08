@@ -9,7 +9,7 @@ export function mapFeAdolescentUnToApi(a: Record<string, any>) {
   );
   if (symptoms.some((value) => value !== "Y" && value !== "N")) {
     throw new Error(
-      "Open this survey and answer Yes or No for all five Q8 symptoms before syncing.",
+      "Open this HH Visit and answer Yes or No for all five Q8 symptoms before syncing.",
     );
   }
   const q9 = a.feAdolescentUnQ9;

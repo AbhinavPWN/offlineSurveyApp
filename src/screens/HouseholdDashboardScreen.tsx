@@ -748,7 +748,7 @@ export const HouseholdDashboardScreen: React.FC<Props> = ({
       });
       const feedback = buildSurveySyncMessage(result);
       Alert.alert(feedback.title, feedback.message);
-    } catch (err) { Alert.alert("Survey sync stopped", `${err instanceof Error ? err.message : "Unable to complete survey sync. Please check your connection and sign-in status."}\n\nAny unsynced answers remain saved on this phone. Open Pending sync to check their status before retrying.`); }
+    } catch (err) { Alert.alert("HH Visit sync stopped", `${err instanceof Error ? err.message : "Unable to complete HH Visit sync. Please check your connection and sign-in status."}\n\nAny unsynced answers remain saved on this phone. Open Pending sync to check their status before retrying.`); }
     finally { surveySyncLock.current = false; setSurveySyncing(false); setSurveyProgress(""); }
   };
 
@@ -779,7 +779,7 @@ export const HouseholdDashboardScreen: React.FC<Props> = ({
       <HouseholdDashboardHeader
         isOnline={isOnline}
         syncing={activeTab === "SURVEY" ? surveySyncing : syncing}
-        syncLabel={activeTab === "SURVEY" ? (surveyProgress || `Sync surveys · ${pendingSurveyCount}`) : "Sync households"}
+        syncLabel={activeTab === "SURVEY" ? (surveyProgress || `Sync HH Visits · ${pendingSurveyCount}`) : "Sync households"}
         showSync={activeTab !== "COMMUNITY"}
         authState={onlineSessionValid ? state : "SESSION_EXPIRED"}
         onLogout={handleLogout}

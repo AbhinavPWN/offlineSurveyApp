@@ -230,7 +230,7 @@ export function useSurveyInitialization({
         console.error("Survey init error:", err);
 
         setError(
-          err instanceof Error ? err.message : "Failed to initialize survey",
+          err instanceof Error ? err.message : "Failed to initialize HH Visit",
         );
       } finally {
         if (isActive) setLoading(false);

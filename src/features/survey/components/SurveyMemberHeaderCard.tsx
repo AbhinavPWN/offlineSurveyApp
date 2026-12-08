@@ -65,7 +65,7 @@ export default function SurveyMemberHeaderCard({
 
   const primaryCategory = primarySection
     ? SECTION_CONFIG[primarySection]?.title
-    : "Survey";
+    : "HH Visit";
 
   // Dynamic contextual status chips
   const currentStatus = useMemo(() => {
@@ -155,10 +155,10 @@ export default function SurveyMemberHeaderCard({
         </View>
       )}
 
-      {/* Survey Category */}
+      {/* HH Visit Category */}
       <View className="mt-5">
         <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-          Survey Category
+          HH Visit Category
         </Text>
 
         <Text className="mt-2 text-lg font-semibold text-gray-900">
@@ -166,7 +166,7 @@ export default function SurveyMemberHeaderCard({
         </Text>
 
         <Text className="mt-1 text-sm text-gray-500">
-          {effectiveSections.length} survey section
+          {effectiveSections.length} HH Visit section
           {effectiveSections.length > 1 ? "s" : ""} included
         </Text>
       </View>

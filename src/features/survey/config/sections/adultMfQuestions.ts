@@ -1,6 +1,7 @@
 import { QuestionConfig } from "../../components/QuestionRenderer";
 
 export const adultMfQuestions: QuestionConfig[] = [
+  // Q1: Health problems
   {
     key: "adultMfQ1",
     label:
@@ -64,9 +65,15 @@ export const adultMfQuestions: QuestionConfig[] = [
         labelNp: "अन्य",
         value: "O",
       },
+      {
+        label: "None",
+        labelNp: "कुनै पनि छैन",
+        value: "N",
+      },
     ],
   },
 
+  // Q1: Other health problem
   {
     key: "adultMfQ1Others",
     label: "Other health problem",
@@ -85,15 +92,27 @@ export const adultMfQuestions: QuestionConfig[] = [
     ],
   },
 
+  // Q2: Medication
+  // Only visible when at least one disease is selected.
+  // None ("N") is deliberately excluded.
   {
     key: "adultMfQ2",
-    label: "Are you taking any medication from those?",
+    label: "Are you taking any medication for those conditions?",
     labelNp: "के तपाईंले माथि उल्लेखित रोगका लागि कुनै औषधि खाइरहनुभएको छ?",
     type: "select",
-    visibleIf: {
-      dependsOn: "adultMfQ1",
-      operator: "notEmpty",
-    },
+    visibleIfAny: [
+      { dependsOn: "adultMfQ1", operator: "includes", value: "H" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "D" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "E" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "A" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "T" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "C" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "S" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "U" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "K" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "L" },
+      { dependsOn: "adultMfQ1", operator: "includes", value: "O" },
+    ],
     options: [
       { label: "Yes", labelNp: "छ", value: "Y" },
       { label: "No", labelNp: "छैन", value: "N" },
@@ -106,26 +125,8 @@ export const adultMfQuestions: QuestionConfig[] = [
     ],
   },
 
-  {
-    // Local measurement confirmation; excluded from the API payload.
-    key: "adultMfBpMeasuredByNhf",
-    label: "Was blood pressure measured by NHF?",
-    labelNp: "के NHF ले रक्तचाप मापन गरेको छ?",
-    type: "radio",
-    compactChoices: true,
-    required: true,
-    options: [
-      { label: "Yes", labelNp: "छ", value: "Y" },
-      { label: "No", labelNp: "छैन", value: "N" },
-    ],
-    validation: [
-      {
-        type: "required",
-        message: "Please confirm whether NHF performed this measurement",
-      },
-    ],
-  },
-
+  // Q3: Blood Pressure
+  // Directly displayed. Optional measurement.
   {
     key: "adultMfQ3",
     label:
@@ -133,42 +134,19 @@ export const adultMfQuestions: QuestionConfig[] = [
     labelNp:
       "रक्तचाप (ब्लड प्रेसर) — माथिल्लो १४० वा सोभन्दा बढी र/वा तल्लो ९० वा सोभन्दा बढी भएमा स्वास्थ्य संस्थामा पठाउने",
     type: "text",
-    visibleIf: { dependsOn: "adultMfBpMeasuredByNhf", value: "Y" },
-    keyboardType: "number-pad",
+    keyboardType: "default",
     placeholder: "e.g. 120/80",
     validation: [
       {
-        type: "required",
-        message: "Please enter blood pressure",
-      },
-      {
         type: "pattern",
         value: /^\d{2,3}\/\d{2,3}$/,
-        message: "Enter format like 120/80",
+        message: "Enter blood pressure in format 120/80",
       },
     ],
   },
 
-  {
-    // Local measurement confirmation; excluded from the API payload.
-    key: "adultMfSugarMeasuredByNhf",
-    label: "Was blood sugar measured by NHF?",
-    labelNp: "के NHF ले रगतमा चिनीको मात्रा मापन गरेको छ?",
-    type: "radio",
-    compactChoices: true,
-    required: true,
-    options: [
-      { label: "Yes", labelNp: "छ", value: "Y" },
-      { label: "No", labelNp: "छैन", value: "N" },
-    ],
-    validation: [
-      {
-        type: "required",
-        message: "Please confirm whether NHF performed this measurement",
-      },
-    ],
-  },
-
+  // Q4: Blood Sugar
+  // Directly displayed. Optional measurement.
   {
     key: "adultMfQ4",
     label:
@@ -176,31 +154,47 @@ export const adultMfQuestions: QuestionConfig[] = [
     labelNp:
       "रगतमा चिनीको मात्रा (सुगर) — सुगर ११.१ भन्दा बढी भएमा स्वास्थ्य संस्थामा पठाउने",
     type: "text",
-    visibleIf: { dependsOn: "adultMfSugarMeasuredByNhf", value: "Y" },
-    keyboardType: "number-pad",
+    keyboardType: "default",
     placeholder: "e.g. 5.6",
-    validation: [
+  },
+
+  // Referral facility
+  // Retained for compatibility with the existing survey/API.
+  {
+    key: "adultMfReferralFacilityType",
+    label: "What type of facility was the person referred to?",
+    labelNp: "प्रेषण गरिएको स्वास्थ्य संस्थाको प्रकार",
+    type: "select",
+    options: [
       {
-        type: "required",
-        message: "Please enter glucose level",
+        label: "Health facility",
+        labelNp: "स्वास्थ्य संस्था",
+        value: "health_facility",
+      },
+      {
+        label: "Hospital",
+        labelNp: "अस्पताल",
+        value: "hospital",
+      },
+      {
+        label: "Polyclinic",
+        labelNp: "पोलिक्लिनिक",
+        value: "polyclinic",
+      },
+      {
+        label: "Pharmacy",
+        labelNp: "फार्मेसी",
+        value: "pharmacy",
+      },
+      {
+        label: "Other",
+        labelNp: "अन्य",
+        value: "other",
       },
     ],
   },
 
-  {
-    key: "adultMfReferralFacilityType",
-    label: "Q5. What type of facility was the person referred to?",
-    labelNp: "प्रेषण गरिएको स्वास्थ्य संस्थाको प्रकार",
-    type: "select",
-    options: [
-      { label: "Health facility", labelNp: "स्वास्थ्य संस्था", value: "health_facility" },
-      { label: "Hospital", labelNp: "अस्पताल", value: "hospital" },
-      { label: "Polyclinic", labelNp: "पोलिक्लिनिक", value: "polyclinic" },
-      { label: "Pharmacy", labelNp: "फार्मेसी", value: "pharmacy" },
-      { label: "Other", labelNp: "अन्य", value: "other" },
-    ],
-  },
-
+  // Q5: Healthy habits
   {
     key: "adultMfQ5",
     label: "Do you practice the following healthy habits?",

@@ -323,7 +323,7 @@ export default function SurveyScreen() {
   if (!FEATURES.SURVEY_ENABLED) {
     return (
       <View className="flex-1 items-center justify-center">
-        <Text>Survey feature coming soon</Text>
+        <Text>HH Visit feature coming soon</Text>
       </View>
     );
   }
@@ -332,7 +332,7 @@ export default function SurveyScreen() {
   if (!memberId || !householdId) {
     return (
       <View className="flex-1 items-center justify-center">
-        <Text className="text-red-600">Invalid survey parameters</Text>
+        <Text className="text-red-600">Invalid HH Visit parameters</Text>
       </View>
     );
   }
@@ -342,7 +342,7 @@ export default function SurveyScreen() {
     return (
       <View className="flex-1 items-center justify-center">
         <ActivityIndicator />
-        <Text className="mt-3 text-gray-500">Initializing survey...</Text>
+        <Text className="mt-3 text-gray-500">Initializing HH Visit...</Text>
       </View>
     );
   }
@@ -359,7 +359,7 @@ export default function SurveyScreen() {
     return (
       <View className="flex-1 items-center justify-center px-6">
         <Text className="text-center text-gray-700">
-          No eligible survey sections were found for this member.
+          No eligible HH Visit sections were found for this member.
         </Text>
       </View>
     );
@@ -370,7 +370,7 @@ export default function SurveyScreen() {
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-white px-8">
         <Text className="text-center text-3xl font-bold text-green-700">
-          ✓ Survey Saved Locally
+          ✓ HH Visit Saved Locally
         </Text>
 
         <Text className="mt-4 text-center text-base text-gray-700">
@@ -388,7 +388,7 @@ export default function SurveyScreen() {
     return (
       <View className="flex-1 items-center justify-center px-6">
         <Text className="text-center text-gray-700">
-          Survey wizard is not ready.
+          HH Visit wizard is not ready.
         </Text>
       </View>
     );
@@ -448,7 +448,7 @@ export default function SurveyScreen() {
           className="bg-red-600 py-3 px-6 rounded-xl mt-4 mx-4 active:bg-red-700 mb-4"
         >
           <Text className="text-white text-center font-semibold text-base">
-            Reset Surveys
+            Reset HH Visits
           </Text>
         </TouchableOpacity> */}
 
@@ -463,7 +463,7 @@ export default function SurveyScreen() {
         )}
 
         <Text className="text-sm text-gray-500">
-          Survey ID: {surveyId ?? "Pending"}
+          HH Visit ID: {surveyId ?? "Pending"}
         </Text>
 
         {hasAttemptedNext && !isCurrentSectionComplete && (

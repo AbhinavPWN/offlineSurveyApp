@@ -155,7 +155,7 @@ export const HouseholdDashboardListItem = React.memo(
             </View>
 
             <View className="flex-row justify-between py-0.5">
-              <Text className="text-xs text-gray-500">Surveys</Text>
+              <Text className="text-xs text-gray-500">HH Visits</Text>
               <Text
                 className={`text-xs font-medium ${surveyDetail.className}`}
               >

@@ -6,7 +6,7 @@ export default ({ config }) => {
 
     name: isDev ? "Nirdhan Survey (Dev)" : "Nirdhan Survey",
     slug: "nirdhan-survey",
-    version: isDev ? "1.0.7.8-dev" : "1.0.7.8",
+    version: isDev ? "1.0.7.9-dev" : "1.0.7.9",
     orientation: "portrait",
 
     icon: "./assets/images/logo.png",

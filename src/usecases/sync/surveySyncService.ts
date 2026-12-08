@@ -64,7 +64,7 @@ function getMemberDisplayName(member: any): string {
     .join(" ")
     .trim();
 
-  return name || member.clientNo || "Survey";
+  return name || member.clientNo || "HH Visit";
 }
 
 // ---------- Clean conditional "Others" ----------
@@ -123,7 +123,7 @@ export async function syncPendingSurveys(
   userId: string,
   onProgress?: (progress: SurveySyncProgress) => void,
 ): Promise<SyncEntitySummary> {
-  if (syncRunning) throw new Error("Survey sync is already running.");
+  if (syncRunning) throw new Error("HH Visit sync is already running.");
   syncRunning = true;
   try {
     return await runSurveySync(userId, onProgress);
@@ -177,10 +177,10 @@ async function runSurveySync(
       failCount++;
       summary.items.push({
         id: survey.surveyId,
-        label: "Survey needs checking",
+        label: "HH Visit needs checking",
         status: "FAILED",
         reason:
-          "An earlier submission outcome is unconfirmed. Check the backend before retrying; this survey was not sent again.",
+          "An earlier submission outcome is unconfirmed. Check the backend before retrying; this HH Visit was not sent again.",
       });
       notify("REVIEW_REQUIRED");
       continue;
@@ -188,7 +188,7 @@ async function runSurveySync(
     const session = await loadAuthSession();
     if (!session || session.userName !== userId || !isTokenValid(session)) {
       throw new Error(
-        "Sign in again to continue survey sync. Remaining answers are saved on this phone.",
+        "Sign in again to continue HH Visit sync. Remaining answers are saved on this phone.",
       );
     }
     notify("SYNCING");
@@ -214,7 +214,7 @@ async function runSurveySync(
     );
 
     if (!member) {
-      const reason = "Member record not found for this survey.";
+      const reason = "Member record not found for this HH Visit.";
 
       await AppLogger.log("ERROR", "[SURVEY][MEMBER_NOT_FOUND]", {
         surveyId: survey.surveyId,
@@ -235,7 +235,7 @@ async function runSurveySync(
       summary.failed += 1;
       summary.items.push({
         id: survey.surveyId,
-        label: `Survey ${survey.surveyId}`,
+        label: `HH Visit ${survey.surveyId}`,
         status: "FAILED",
         reason,
       });
@@ -339,7 +339,7 @@ async function runSurveySync(
       const validationErrors = validateSurveyPayload(payload);
 
       if (validationErrors.length > 0) {
-        throw new Error(`Survey was not sent: ${validationErrors.join("; ")}`);
+        throw new Error(`HH Visit was not sent: ${validationErrors.join("; ")}`);
       } else {
         await AppLogger.log("SYNC", "[SURVEY][VALIDATION_OK]", {
           surveyId: survey.surveyId,
@@ -376,7 +376,7 @@ async function runSurveySync(
         !isTokenValid(currentSession)
       ) {
         throw new Error(
-          "Sign in again. This survey was not sent and remains saved.",
+          "Sign in again. This HH Visit was not sent and remains saved.",
         );
       }
       await submissionAttempts.begin(survey.surveyId);
@@ -403,7 +403,7 @@ async function runSurveySync(
       if (code !== "SUCCESS") {
         throw new Error(
           response.data?.response_message ||
-            "Survey acceptance was not confirmed. Answers remain saved on this phone.",
+            "HH Visit acceptance was not confirmed. Answers remain saved on this phone.",
         );
       }
       await surveySQLite.markSurveySynced(survey.surveyId);
